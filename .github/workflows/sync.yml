@@ -1,0 +1,27 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 毎週火曜 04:30 JST に、作品一覧を取得し直す
+    - cron: "30 19 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: aozora_bunko
+      create_dataset: public
+      timeout_minutes: 30
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

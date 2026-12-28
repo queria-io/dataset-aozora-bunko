@@ -1,0 +1,153 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 青空文庫の作品
+  en: Aozora Bunko works
+description:
+  ja: |-
+    青空文庫で公開されている作品の一覧です。1 行が 1 作品です。
+
+    - 著者や翻訳者は、`catalog.work_people` と `catalog.people` を結合すると分かります
+    - 分類の名前は、`ndc_codes` を `jla.ndc9.classes` の `ndc9_code` と結合すると分かります
+    - 著作権の残る作品も、題名などの情報だけは入っています。本文の利用には著作権者の許しが必要です
+  en: |-
+    Works published on Aozora Bunko, a free digital library of Japanese literature. Each row is one work.
+
+    - Join `catalog.work_people` and `catalog.people` to get authors and translators
+    - Join `ndc_codes` to `ndc9_code` in `jla.ndc9.classes` to get the names of the classes
+    - Works still in copyright are listed too, but using their text requires permission from the rights holder
+sources: [catalog]
+primary_key: [work_id]
+columns:
+  - name: work_id
+    title:
+      ja: 作品 ID
+      en: Work ID
+    description:
+      ja: "青空文庫の作品 ID。6 桁で、先頭のゼロも含む"
+      en: "Aozora Bunko work ID, 6 digits with leading zeros"
+  - name: title
+    title:
+      ja: 題名
+      en: Title
+  - name: title_kana
+    title:
+      ja: 題名のよみ
+      en: Title reading
+    description:
+      ja: "ひらがな"
+      en: "In hiragana"
+  - name: title_sort_key
+    title:
+      ja: 並べ替え用のよみ
+      en: Sort key
+    description:
+      ja: "濁点や長音を除いたよみ。五十音順に並べるときに使う"
+      en: "Reading without voicing marks and long vowels, for sorting in Japanese order"
+  - name: subtitle
+    title:
+      ja: 副題
+      en: Subtitle
+  - name: subtitle_kana
+    title:
+      ja: 副題のよみ
+      en: Subtitle reading
+  - name: original_title
+    title:
+      ja: 原題
+      en: Original title
+    description:
+      ja: "主に翻訳作品にある"
+      en: "Mostly given for translated works"
+  - name: first_publication
+    title:
+      ja: 初出
+      en: First publication
+    description:
+      ja: "最初に掲載された雑誌や本と、その年月。「「新小説」1906（明治39）年9月」のような文字列"
+      en: "Magazine or book in which the work first appeared, with its date, as free text"
+  - name: ndc_codes
+    title:
+      ja: 分類記号
+      en: NDC class numbers
+    description:
+      ja: "日本十進分類法の記号。児童書の印の K は除いてある"
+      en: "Nippon Decimal Classification numbers, without the K mark for children's books"
+  - name: is_for_children
+    title:
+      ja: 児童書か
+      en: Is for children
+    description:
+      ja: "分類記号に児童書の印の K が付いている作品。分類記号が無い作品は NULL"
+      en: "Whether the class number has the K mark for children's books. NULL when there is no class number"
+  - name: orthography
+    title:
+      ja: 文字遣い
+      en: Orthography
+    description:
+      ja: "漢字と仮名遣いの新旧の組み合わせ"
+      en: "Combination of old or new kanji forms (字) and old or new kana spelling (仮名)"
+    dimension: categorical
+  - name: is_copyrighted
+    title:
+      ja: 著作権が残っているか
+      en: Is in copyright
+    description:
+      ja: "日本の著作権法での扱い。翻訳者の権利が残っている作品も含む"
+      en: "Status under Japanese copyright law, including works whose translation is still protected"
+  - name: published_date
+    title:
+      ja: 公開日
+      en: Publication date
+    description:
+      ja: "青空文庫で公開された日"
+      en: "Date the work was published on Aozora Bunko"
+  - name: updated_date
+    title:
+      ja: 更新日
+      en: Update date
+    description:
+      ja: "作品の情報が最後に更新された日"
+      en: "Date the record was last updated"
+  - name: transcriber
+    title:
+      ja: 入力者
+      en: Transcriber
+    description:
+      ja: "本文を入力した人の名前"
+      en: "Name of the person who typed in the text"
+  - name: proofreader
+    title:
+      ja: 校正者
+      en: Proofreader
+    description:
+      ja: "本文を校正した人の名前"
+      en: "Name of the person who proofread the text"
+  - name: text_url
+    title:
+      ja: テキスト版の URL
+      en: Text file URL
+    description:
+      ja: "ZIP に入ったテキスト。青空文庫の外のサイトを指すことがある"
+      en: "Text in a ZIP file. Some links lead to other sites"
+  - name: text_updated_date
+    title:
+      ja: テキスト版の更新日
+      en: Text file update date
+  - name: html_url
+    title:
+      ja: HTML 版の URL
+      en: HTML file URL
+    description:
+      ja: "ブラウザで読めるページ。青空文庫の外のサイトを指すことがある"
+      en: "Page to read in a browser. Some links lead to other sites"
+  - name: html_updated_date
+    title:
+      ja: HTML 版の更新日
+      en: HTML file update date
+  - name: source_url
+    title:
+      ja: 図書カードの URL
+      en: Library card URL
+    description:
+      ja: "作品の図書カードのページ"
+      en: "Page describing the work"

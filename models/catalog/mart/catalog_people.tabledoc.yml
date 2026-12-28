@@ -1,0 +1,112 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 作品の著者や翻訳者
+  en: People behind the works
+description:
+  ja: |-
+    青空文庫の作品に関わった著者・翻訳者・編者などです。1 行が 1 人です。
+
+    - 作品とのつながりと役割は `catalog.work_people` にあります
+    - 同じ人でも、別の筆名で発表した作品があると、筆名ごとに行が分かれます
+  en: |-
+    Authors, translators, editors and others behind the works on Aozora Bunko. Each row is one person.
+
+    - `catalog.work_people` links people to works, with their roles
+    - A person who also published under a pen name has a separate row for each name
+sources: [catalog]
+primary_key: [person_id]
+columns:
+  - name: person_id
+    title:
+      ja: 人物 ID
+      en: Person ID
+    description:
+      ja: "青空文庫の人物 ID。6 桁で、先頭のゼロも含む"
+      en: "Aozora Bunko person ID, 6 digits with leading zeros"
+  - name: name
+    title:
+      ja: 名前
+      en: Name
+    description:
+      ja: "姓と名を半角の空白でつないだもの。「夏目 漱石」。名の無い人は姓だけ"
+      en: "Family name and given name joined with a space, as in 夏目 漱石"
+  - name: family_name
+    title:
+      ja: 姓
+      en: Family name
+  - name: given_name
+    title:
+      ja: 名
+      en: Given name
+  - name: family_name_kana
+    title:
+      ja: 姓のよみ
+      en: Family name reading
+  - name: given_name_kana
+    title:
+      ja: 名のよみ
+      en: Given name reading
+  - name: family_name_sort_key
+    title:
+      ja: 姓の並べ替え用のよみ
+      en: Family name sort key
+  - name: given_name_sort_key
+    title:
+      ja: 名の並べ替え用のよみ
+      en: Given name sort key
+  - name: family_name_en
+    title:
+      ja: 姓のローマ字
+      en: Family name in Latin script
+    description:
+      ja: "キリル文字などの値も少しある"
+      en: "A few values are in Cyrillic or other scripts"
+  - name: given_name_en
+    title:
+      ja: 名のローマ字
+      en: Given name in Latin script
+    description:
+      ja: "キリル文字などの値も少しある"
+      en: "A few values are in Cyrillic or other scripts"
+  - name: birth_date
+    title:
+      ja: 生年月日
+      en: Date of birth
+    description:
+      ja: "配布元の表記のまま。年だけの値や「紀元前7世紀末」のような値もある"
+      en: "As published. Some values are only a year, or text such as 紀元前7世紀末 (late 7th century BC)"
+  - name: birth_year
+    title:
+      ja: 生まれた年
+      en: Year of birth
+    description:
+      ja: "西暦。生年月日から読み取れないときは NULL"
+      en: "NULL when it cannot be read from the date of birth"
+  - name: death_date
+    title:
+      ja: 没年月日
+      en: Date of death
+    description:
+      ja: "配布元の表記のまま。年だけの値もある"
+      en: "As published. Some values are only a year"
+  - name: death_year
+    title:
+      ja: 没年
+      en: Year of death
+    description:
+      ja: "西暦。没年月日から読み取れないときは NULL"
+      en: "NULL when it cannot be read from the date of death"
+  - name: is_copyrighted
+    title:
+      ja: 著作権が残っているか
+      en: Is in copyright
+    description:
+      ja: "この人の著作権が、日本の著作権法で残っているか"
+      en: "Whether the person's copyright is still in force under Japanese law"
+  - name: source_url
+    title:
+      ja: 作家のページの URL
+      en: Author page URL
+    description:
+      ja: "この人の作品の一覧のページ"
+      en: "Page listing the person's works"

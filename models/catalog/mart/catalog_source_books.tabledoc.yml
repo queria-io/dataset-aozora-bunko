@@ -1,0 +1,97 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 作品のもとの本
+  en: Source books of the works
+description:
+  ja: |-
+    作品を入力するときにもとにした本（底本）と、その本がもとにした本（親本）です。1 行が 1 作品の 1 冊です。
+
+    - 1 つの作品に 2 冊まであります
+    - 底本が 1 冊で親本が 2 冊の作品では、2 行目に親本だけが入ります
+  en: |-
+    Books from which the works were typed in, and the earlier books those were based on. Each row is one book of one work.
+
+    - A work has up to two books
+    - When one book was based on two earlier ones, the second row has only the earlier book
+sources: [catalog]
+primary_key: [work_id, position]
+columns:
+  - name: work_id
+    title:
+      ja: 作品 ID
+      en: Work ID
+    description:
+      ja: "青空文庫の作品 ID。6 桁で、先頭のゼロも含む"
+      en: "Aozora Bunko work ID, 6 digits with leading zeros"
+  - name: position
+    title:
+      ja: 順番
+      en: Position
+    description:
+      ja: "1 か 2"
+      en: "1 or 2"
+  - name: title
+    title:
+      ja: 底本の名前
+      en: Title
+  - name: publisher
+    title:
+      ja: 底本の出版社
+      en: Publisher
+  - name: first_edition
+    title:
+      ja: 底本の初版の発行日
+      en: First edition
+    description:
+      ja: "「1986（昭和61）年9月24日」のような文字列"
+      en: "Free text such as 1986（昭和61）年9月24日"
+  - name: first_edition_year
+    title:
+      ja: 底本の初版の年
+      en: First edition year
+    description:
+      ja: "西暦。発行日の中で最初に出てくる年"
+      en: "First year that appears in the first edition text"
+  - name: input_edition
+    title:
+      ja: 入力に使った版
+      en: Edition used for input
+    description:
+      ja: "「1997（平成9）年5月15日第14刷」のような文字列"
+      en: "Free text with the date and printing"
+  - name: proofread_edition
+    title:
+      ja: 校正に使った版
+      en: Edition used for proofreading
+    description:
+      ja: "「1997（平成9）年5月15日第14刷」のような文字列"
+      en: "Free text with the date and printing"
+  - name: parent_title
+    title:
+      ja: 親本の名前
+      en: Parent book title
+  - name: parent_publisher
+    title:
+      ja: 親本の出版社
+      en: Parent book publisher
+  - name: parent_first_edition
+    title:
+      ja: 親本の初版の発行日
+      en: Parent book first edition
+    description:
+      ja: "「1971（昭和46）年3月～11月」のような文字列"
+      en: "Free text such as 1971（昭和46）年3月～11月"
+  - name: parent_first_edition_year
+    title:
+      ja: 親本の初版の年
+      en: Parent book first edition year
+    description:
+      ja: "西暦。発行日の中で最初に出てくる年"
+      en: "First year that appears in the first edition text"
+  - name: source_url
+    title:
+      ja: 図書カードの URL
+      en: Library card URL
+    description:
+      ja: "作品の図書カードのページ"
+      en: "Page describing the work"

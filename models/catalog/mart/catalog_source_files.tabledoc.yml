@@ -1,0 +1,57 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    このデータセットを作るときに青空文庫から取得したファイルです。1 行が 1 つのファイルです。
+  en: |-
+    Files retrieved from Aozora Bunko to build this dataset. Each row is one file.
+sources: [catalog]
+primary_key: [sha256]
+columns:
+  - name: source_url
+    title:
+      ja: URL
+      en: URL
+    description:
+      ja: "取得した URL"
+      en: "Retrieved URL"
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: Posting page URL
+  - name: sha256
+    title:
+      ja: SHA-256
+      en: SHA-256
+    description:
+      ja: "ファイルの SHA-256"
+      en: "File SHA-256"
+    asset: true
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieval date and time
+  - name: etag
+    title:
+      ja: ETag
+      en: ETag
+    description:
+      ja: "取得したときの応答の ETag ヘッダー"
+      en: "ETag header of the response"
+  - name: last_modified
+    title:
+      ja: Last-Modified
+      en: Last-Modified
+    description:
+      ja: "取得したときの応答の Last-Modified ヘッダー。配布元がファイルを更新した日時"
+      en: "Last-Modified header of the response, when the publisher updated the file"
