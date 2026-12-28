@@ -1,17 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: aozora_bunko
 title:
-  ja: 青空文庫の作品一覧
-  en: Aozora Bunko Catalog of Japanese Literature
+  ja: 青空文庫の作品一覧と本文
+  en: Aozora Bunko Japanese Literature
 description:
   ja: |-
-    著作権の切れた文学作品などを無料で読める電子図書館「青空文庫」の、作品の一覧です。題名・著者・翻訳者・分類・初出・もとにした本と、本文を読めるページの URL を収録しています。
+    著作権の切れた文学作品などを無料で読める電子図書館「青空文庫」の、作品の一覧と本文です。題名・著者・翻訳者・分類・初出・もとにした本と、著作権の切れた作品の本文を収録しています。
 
-    出典：青空文庫（https://www.aozora.gr.jp/）の「公開中 作家別作品一覧拡充版」（CC BY 4.0）。Queria が加工したものです。
+    出典：青空文庫（https://www.aozora.gr.jp/）の「公開中 作家別作品一覧拡充版」（CC BY 4.0）と、著作権の切れた作品のテキスト版。Queria が加工したものです。
   en: |-
-    A catalog of the works on Aozora Bunko, a free digital library of mostly public-domain Japanese literature. It has titles, authors, translators, subject classes, first publications and source books, with links to the pages where you can read each work.
+    The works on Aozora Bunko, a free digital library of mostly public-domain Japanese literature. It has titles, authors, translators, subject classes, first publications and source books, and the full text of works that are out of copyright.
 
-    Source: Aozora Bunko (https://www.aozora.gr.jp/), extended list of published works by author, CC BY 4.0. Processed by Queria.
+    Source: Aozora Bunko (https://www.aozora.gr.jp/), extended list of published works by author, CC BY 4.0, and the text files of works out of copyright. Processed by Queria.
 topics:
   ja:
     - 青空文庫
@@ -35,6 +35,9 @@ sources:
   - id: catalog
     title: 公開中 作家別作品一覧拡充版
     url: https://www.aozora.gr.jp/index_pages/person_all.html
+  - id: texts
+    title: 青空文庫 図書カードのテキスト版
+    url: https://www.aozora.gr.jp/index_pages/index_top.html
   - id: terms
     title: 青空文庫収録ファイルの取り扱い規準
     url: https://www.aozora.gr.jp/guide/kijyunn.html
@@ -51,3 +54,7 @@ schemas:
     title:
       ja: 作品一覧
       en: Catalog
+  - name: texts
+    title:
+      ja: 本文
+      en: Texts
