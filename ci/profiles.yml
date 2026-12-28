@@ -1,0 +1,9 @@
+# PR のビルド確認用。公開ストレージには書かず、手元の DuckDB ファイルに作る
+aozora_bunko:
+  target: default
+  outputs:
+    default:
+      type: duckdb
+      path: target/aozora_bunko.duckdb
+      schema: main
+      threads: 1

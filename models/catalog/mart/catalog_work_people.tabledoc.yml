@@ -1,0 +1,34 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 作品と人物のつながり
+  en: Links between works and people
+description:
+  ja: |-
+    作品と、その著者・翻訳者などの対応です。1 行が 1 作品での 1 人の 1 つの役割です。
+  en: |-
+    Links between works and their authors, translators and others. Each row is one role of one person in one work.
+sources: [catalog]
+primary_key: [work_id, person_id, role]
+columns:
+  - name: work_id
+    title:
+      ja: 作品 ID
+      en: Work ID
+    description:
+      ja: "青空文庫の作品 ID。6 桁で、先頭のゼロも含む"
+      en: "Aozora Bunko work ID, 6 digits with leading zeros"
+  - name: person_id
+    title:
+      ja: 人物 ID
+      en: Person ID
+    description:
+      ja: "青空文庫の人物 ID。6 桁で、先頭のゼロも含む"
+      en: "Aozora Bunko person ID, 6 digits with leading zeros"
+  - name: role
+    title:
+      ja: 役割
+      en: Role
+    description:
+      ja: "著者・翻訳者・校訂者・編者・その他"
+      en: "著者 (author), 翻訳者 (translator), 校訂者 (textual editor), 編者 (compiler) or その他 (other)"
+    dimension: categorical
