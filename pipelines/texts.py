@@ -67,7 +67,7 @@ def download_texts() -> Result:
         archive = Path("data/texts/zip") / f"{work_id}.zip"
         archive.parent.mkdir(parents=True, exist_ok=True)
         try:
-            source = fetch_file(row["テキストファイルURL"], archive, check=zipfile.is_zipfile, user_agent=USER_AGENT)
+            source = fetch_file(row["テキストファイルURL"], archive, user_agent=USER_AGENT)
             text = read_text(archive.read_bytes(), row["テキストファイル符号化方式"])
         finally:
             archive.unlink(missing_ok=True)

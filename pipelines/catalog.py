@@ -34,7 +34,7 @@ def download_catalog() -> int:
     archive = FOLDER / "works.zip"
     archive.parent.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
-    source = fetch_file(URL, archive, check=zipfile.is_zipfile, user_agent=USER_AGENT)
+    source = fetch_file(URL, archive, user_agent=USER_AGENT)
     body = read_csv(archive.read_bytes())
     rows = count_rows(body)
     if rows == 0:
