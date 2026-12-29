@@ -7,11 +7,12 @@ import re
 import unicodedata
 
 RULE = re.compile(r"^-{20,}\s*$", re.M)  # 冒頭の記号の説明を囲む線
-FOOTER = re.compile(r"^[ 　]*底本[：:]", re.M)
+LEGEND = re.compile(r"記号|表記について|入力者注")
+FOOTER = re.compile(r"^[ 　=]*(?:底本|定本)(?:・初出)?(?:[：:]|「[^」\n]*」[^\n]*(?:社|店|文庫)[^\n]*$)", re.M)
 GAIJI = re.compile(r"※［＃((?:[^［］]|［[^［］]*］)*)］")
 MEN_KU_TEN = re.compile(r"(?<![\d-])([12])-(\d{1,2})-(\d{1,2})(?![\d-])")
 CODE_POINT = re.compile(r"U\+([0-9A-Fa-f]{4,6})")
-NOTE = re.compile(r"［＃(?:[^［］]|［[^［］]*］)*］")
+NOTE = re.compile(r"［＃(?:(?:[^［］]|［[^［］]*］)*|[^］\n]*)］")
 BLANK_LINES = re.compile(r"\A(?:[ 　]*\n)+")
 RUBY = re.compile(r"《[^《》\n]*》")
 LATIN = re.compile(r"〔([^〔〕]*)〕")
@@ -67,9 +68,9 @@ def latin_text(match: re.Match) -> str:
 
 def body_text(text: str) -> str:
     """題名・著者名と記号の説明（冒頭）と、底本などの記載（末尾）を除いた部分。"""
-    rules = [match.end() for match in RULE.finditer(text)]
-    if len(rules) >= 2:
-        start = rules[1]
+    rules = list(RULE.finditer(text))
+    if len(rules) >= 2 and LEGEND.search(text, rules[0].end(), rules[1].start()):
+        start = rules[1].end()
     else:
         start = text.find("\n\n") + 1  # 記号の説明が無い作品は、題名と著者名の後に空行がある
     footer = FOOTER.search(text, start)
@@ -77,7 +78,7 @@ def body_text(text: str) -> str:
 
 
 def plain_text(text: str) -> str:
-    body = GAIJI.sub(gaiji_character, body_text(text))
+    body = GAIJI.sub(gaiji_character, body_text(re.sub(r"\r\n?", "\n", text)))
     body = RUBY.sub("", NOTE.sub("", body)).replace("｜", "")
     body = LATIN.sub(latin_text, body)
     body = body.replace("／″＼", "〴〵").replace("／＼", "〳〵")

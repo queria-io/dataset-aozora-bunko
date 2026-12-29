@@ -12,6 +12,7 @@ FOOT = "\n\n\n底本：「全集」出版社\n入力：入力者\n"
         ("郷里｜柳河《やながは》は", "郷里柳河は"),
         ("山［＃「山」に傍点］へ", "山へ"),
         ("［＃「［一］」は底本では「一」］終", "終"),
+        ("可愛［＃［愛」に「ママ」の注記］さうな", "可愛さうな"),
         ("宇※［＃「土へん＋竒」、第3水準1-15-49］", "宇" + jis_character(1, 15, 49)),
         ("※［＃「魚＋夫」、U+9B96、77-4］釣り", "\u9b96釣り"),
         ("※［＃「宀／婁」、169-下-3］し", "〓し"),
@@ -28,6 +29,23 @@ def test_removes_the_markup(marked, plain):
 
 def test_a_text_without_the_legend():
     assert plain_text("純真\n太宰治\n\n　本文。\n\n　続き。" + FOOT) == "　本文。\n\n　続き。"
+
+
+@pytest.mark.parametrize(
+    "foot",
+    ["底本：「全集」出版社", "定本：「全集」出版社", "底本・初出：「雑誌」出版社", "底本「全集」文庫、出版社", "====底本：全集"],
+)
+def test_the_ways_the_credits_begin(foot):
+    assert plain_text(HEAD + "本文。\n\n\n\n" + foot + "\n入力：入力者\n") == "本文。"
+
+
+def test_rules_that_do_not_enclose_the_legend():
+    line = "-" * 55
+    assert plain_text(f"題名\n著者\n\n{line}\n\n序\n\n{line}\n\n本文。{FOOT}") == f"{line}\n\n序\n\n{line}\n\n本文。"
+
+
+def test_old_line_breaks():
+    assert plain_text((HEAD + "一行目\n二行目" + FOOT).replace("\n", "\r")) == "一行目\n二行目"
 
 
 def test_a_code_point_that_jis_does_not_define():
