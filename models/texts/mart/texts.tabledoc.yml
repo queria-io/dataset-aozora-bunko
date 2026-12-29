@@ -1,0 +1,77 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 青空文庫の本文
+  en: Aozora Bunko full texts
+description:
+  ja: |-
+    著作権の切れた作品の本文です。1 行が 1 作品です。
+
+    - 著者・分類・文字遣いは、`catalog.works` などと `work_id` で結合すると分かります
+    - 語を探すときや数えるときは、注記とルビを除いた `text` を使ってください。ルビが要るときは `original_text` にあります
+    - 青空文庫の外のサイトだけに本文がある作品は入っていません
+  en: |-
+    Full texts of the works in the public domain in Japan. Each row is one work.
+
+    - Join `catalog.works` and its related tables on `work_id` to get authors, classes and orthography
+    - Use `text`, which has no annotations or ruby, to search or count words. `original_text` keeps the ruby
+    - Works whose text is only on other sites are not included
+sources: [texts]
+primary_key: [work_id]
+columns:
+  - name: work_id
+    title:
+      ja: 作品 ID
+      en: Work ID
+    description:
+      ja: "青空文庫の作品 ID。6 桁で、先頭のゼロも含む"
+      en: "Aozora Bunko work ID, 6 digits with leading zeros"
+  - name: title
+    title:
+      ja: 題名
+      en: Title
+  - name: text
+    title:
+      ja: 本文
+      en: Text
+    description:
+      ja: "冒頭の題名と記号の説明、末尾の底本などの記載、注記とルビを除いたもの。文字の分からない外字は「〓」"
+      en: "Without the heading, the notes on symbols, the closing credits, annotations and ruby. Characters that could not be identified are 〓"
+  - name: character_count
+    title:
+      ja: 文字数
+      en: Number of characters
+    description:
+      ja: "本文の文字数。空白と改行は数えない"
+      en: "Characters in the text, not counting spaces and line breaks"
+  - name: original_text
+    title:
+      ja: 原文
+      en: Original text
+    description:
+      ja: "青空文庫のテキスト版のまま。ルビ・注記と、底本・入力者・校正者の記載を含む"
+      en: "Text file as published, with ruby, annotations and credits to the source book, transcriber and proofreader"
+  - name: text_url
+    title:
+      ja: テキスト版の URL
+      en: Text file URL
+    description:
+      ja: "原文を取得した ZIP"
+      en: "ZIP file from which the text was retrieved"
+  - name: source_sha256
+    title:
+      ja: 取得したファイルの SHA-256
+      en: SHA-256 of the source file
+  - name: source_url
+    title:
+      ja: 図書カードの URL
+      en: Library card URL
+    description:
+      ja: "作品の図書カードのページ"
+      en: "Page describing the work"
+  - name: work_id_prefix
+    title:
+      ja: 作品 ID の先頭 3 桁
+      en: First 3 digits of the work ID
+    description:
+      ja: "データを分けて保存するための列"
+      en: "Used to split the stored data"

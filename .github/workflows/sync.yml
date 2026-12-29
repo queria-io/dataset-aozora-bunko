@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # 毎週火曜 04:30 JST に、作品一覧を取得し直す
+    # 毎週火曜 04:30 JST に、作品一覧と、更新された作品の本文を取得する
     - cron: "30 19 * * 1"
   workflow_dispatch:
 
@@ -22,6 +22,7 @@ jobs:
     with:
       dataset_name: aozora_bunko
       create_dataset: public
-      timeout_minutes: 30
+      # 本文の取得は 240 分（AOZORA_MAX_MINUTES）で区切り、残りの作品を次の回に回す
+      timeout_minutes: 330
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: source
+    database: aozora_bunko
+    schema: _source
+    tables:
+      - name: texts
