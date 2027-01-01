@@ -1,0 +1,68 @@
+{
+  "name": "aozora_bunko",
+  "title": {
+    "ja": "青空文庫の作品一覧と本文",
+    "en": "Aozora Bunko Japanese Literature"
+  },
+  "description": {
+    "ja": "著作権の切れた文学作品などを無料で読める電子図書館「青空文庫」の、作品の一覧と本文です。題名・著者・翻訳者・分類・初出・もとにした本と、著作権の切れた作品の本文を収録しています。\n\n出典：青空文庫（https://www.aozora.gr.jp/）の「公開中 作家別作品一覧拡充版」（CC BY 4.0）と、著作権の切れた作品のテキスト版。Queria が加工したものです。",
+    "en": "The works on Aozora Bunko, a free digital library of mostly public-domain Japanese literature. It has titles, authors, translators, subject classes, first publications and source books, and the full text of works that are out of copyright.\n\nSource: Aozora Bunko (https://www.aozora.gr.jp/), extended list of published works by author, CC BY 4.0, and the text files of works out of copyright. Processed by Queria."
+  },
+  "topics": {
+    "ja": [
+      "青空文庫",
+      "文学",
+      "小説",
+      "著者",
+      "図書",
+      "パブリックドメイン"
+    ],
+    "en": [
+      "Aozora Bunko",
+      "literature",
+      "novels",
+      "authors",
+      "books",
+      "public domain"
+    ]
+  },
+  "language": "ja",
+  "licenses": [
+    "CC-BY-4.0"
+  ],
+  "sources": [
+    {
+      "id": "catalog",
+      "title": "公開中 作家別作品一覧拡充版",
+      "url": "https://www.aozora.gr.jp/index_pages/person_all.html"
+    },
+    {
+      "id": "texts",
+      "title": "青空文庫 図書カードのテキスト版",
+      "url": "https://www.aozora.gr.jp/index_pages/index_top.html"
+    },
+    {
+      "id": "terms",
+      "title": "青空文庫収録ファイルの取り扱い規準",
+      "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "aozora_bunko",
+      "title": "青空文庫",
+      "url": "https://www.aozora.gr.jp/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "update_frequency": "weekly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2d319-1a04-73af-8f03-4bf9321604cf",
+  "repository": "https://github.com/queria-io/dataset-aozora-bunko",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
